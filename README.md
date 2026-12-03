@@ -1,6 +1,6 @@
-# Zomato Batching: Can Smarter Order Batching Cut Delivery Distance, Cost and Emissions?
+# Food Delivery Order Batching: Can Smarter Batching Cut Delivery Distance, Cost and Emissions?
 
-A simulation of food-delivery order batching on two synthetic Indian cities, Hubli-Dharwad (Tier 2) and Hyderabad (Tier 1), built from public Eternal (Zomato) annual-report data to test how much distance, cost and CO2e could be saved when nearby orders share one delivery partner.
+A simulation of food-delivery order batching on two synthetic Indian cities, Hubli-Dharwad (Tier 2) and Hyderabad (Tier 1), built from public Eternal (Zomato) annual-report data to test how much distance, cost and CO2e could be saved when nearby orders share one delivery partner. The method is platform-neutral and applies to any food-delivery service; Zomato data is used only to calibrate the simulated cities.
 
 ## The story behind it
 
@@ -56,7 +56,7 @@ Synthetic cities, generated destinations, an unknown real dispatch logic and a t
 
 ## Author and contact
 
-Ankit Jangir (Kakarot), Data Science and AI student at IIIT Dharwad
+Ankit Jangir, Data Science and AI student at IIIT Dharwad
 
 - GitHub: [ankitjangir-ai](https://github.com/ankitjangir-ai)
 - LinkedIn: [Ankit Jangir](https://www.linkedin.com/in/ankit-jangir-34831b327)
