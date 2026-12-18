@@ -10,41 +10,46 @@ Data: `data/hyderabad/`
 
 ## Greedy baseline
 From `results/hyderabad/baseline/baseline_metrics.json` (16,856 orders):
-- Partners used: 996
-- Total distance: 86,196.76 km
-- Average delivery distance: 2.79 km
+- Partners used: 994
+- Total distance: 86,194.87 km
+- Average delivery distance: 2.79 km (restaurant to customer leg)
 - Missed batch count: 924 (5.48% of orders)
-- Estimated daily cost: Rs 279,466.99
+- Estimated daily cost: Rs 279,381.74
 
 ## Batching scenarios
 Same two eligibility rules as Hubli-Dharwad:
-- **Q (headline):** orders within a 1.5 km proximity threshold taken from the literature. This is the conservative case.
-- **P (sensitivity):** orders in the same zone only, an assumption made for this project. This is the aggressive case.
-- **Avg:** the mean of P and Q, used as the primary figure in the financial and national models.
+- **Q (headline):** orders within a 1.5 km proximity threshold, rounded from a patent example.
+- **P (sensitivity):** orders in the same zone only, an assumption made for this project.
+- **Avg:** the mean of P and Q.
+
+P and Q admit almost the same orders: 260 under P and 262 under Q. Under Q there are 127 batch trips, and 126 of them stay within one zone.
 
 ## Batching result
 Change vs greedy baseline:
 
-| Metric | Q (conservative) | Avg (primary) | P (aggressive) |
-|--------|------------------|---------------|----------------|
-| Partners used | 996 to 961 (-3.5%) | 996 to 926 (-7.0%) | 996 to 891 (-10.5%) |
-| Total distance | -1.1% | -1.0% | -0.9% |
-| Missed batch count | 924 to 172 (-81.4%) | 924 to 173 (-81.3%) | 924 to 174 (-81.2%) |
-| Estimated daily cost | Rs 275,532.55 (-1.4%) | Rs 274,368 (-1.8%) | Rs 273,203.57 (-2.2%) |
+| Metric | Q (headline) | Avg | P |
+|--------|--------------|-----|---|
+| Partners used | 994 to 974 (-2.0%) | 994 to 974 (-2.0%) | 994 to 974 (-2.0%) |
+| Total distance (km) | 85,567.63 (-0.7%) | 85,568.85 (-0.7%) | 85,570.07 (-0.7%) |
+| Orders batched | 262 (1.55%) | 261 | 260 (1.54%) |
+| Missed batch count | 924 to 180 (-80.5%) | 924 to 181 (-80.4%) | 924 to 182 (-80.3%) |
+| Estimated daily cost | Rs 276,838.01 (-0.9%) | Rs 276,841.40 (-0.9%) | Rs 276,844.79 (-0.9%) |
+
+One of the 16,856 orders was left unassigned under batching.
 
 ## Financial estimate
 Simulated annual cost saving for the city (daily saving x 365):
 
-| Q (conservative) | Avg (primary) | P (aggressive) |
-|------------------|---------------|----------------|
-| Rs 0.1436 crore | **Rs 0.1861 crore** | Rs 0.2286 crore |
+| Q (headline) | Avg | P |
+|--------------|-----|---|
+| Rs 0.0928 crore | Rs 0.0927 crore | Rs 0.0926 crore |
 
-The primary estimate of Rs 0.1861 crore is about Rs 18.6 lakh per year for the city.
+The Q estimate of Rs 0.0928 crore is about Rs 9.3 lakh per year for the city.
 
 ## How it differs from Hubli-Dharwad
-- Under Q, Hyderabad shows larger percentage cuts in partners (-3.5% vs -0.8%) and cost (-1.4% vs -1.2%); distance is similar (-1.1% vs -1.2%).
-- Under Avg and P, Hubli-Dharwad shows larger percentage cuts in partners (-18.0% and -35.3% vs -7.0% and -10.5%).
-- The absolute annual saving is larger in Hyderabad in every scenario (Avg: Rs 0.1861 crore vs Rs 0.0461 crore), because the city has far more orders (16,856 vs 1,515).
+- Hyderabad needs 20 fewer partners under batching (-2.0%), while Hubli-Dharwad needs one more (+0.7%).
+- Percentage savings in cost (-0.9% vs -0.7%) and distance (-0.7% vs -0.9%) are similar.
+- The absolute annual saving is larger in Hyderabad (Rs 0.0928 crore vs Rs 0.0098 crore), because the city has far more orders (16,856 vs 1,515).
 
 ## Figures
 `figures/hyderabad/`: baseline, batching, greedy_vs_smart, financial

@@ -221,16 +221,16 @@
 **Meaning:** Integer scaling for OR-Tools.
 
 ### F46 — Depot coordinates
-**Formula:** Depot coordinates = `mean(delivery_lat, delivery_lon)` of the group.
+**Formula:** Depot = the restaurant. The first leg is restaurant zone to first customer zone, using the greedy rule (inside-zone time if both are in the same zone, otherwise the zone matrix). Later stops in the same zone add 0 km.
 
-**Meaning:** Restaurant location approximation.
+**Meaning:** Re-run v2 rule (Option A). The earlier version placed the depot at the mean of the delivery coordinates.
 
-### F47 — Q (ceiling): proximity eligibility
+### F47 — Q (1.5 km): proximity eligibility
 **Formula:** Batch only if all pairwise destination haversine distances are `≤ 1.5 km`.
 
 **Meaning:** Literature-anchored proximity rule.
 
-### F48 — P (floor): same-zone eligibility
+### F48 — P (same zone): same-zone eligibility
 **Formula:** Batch only if `nunique(destination_zone_id) == 1`.
 
 **Meaning:** Zero-parameter same-zone rule.

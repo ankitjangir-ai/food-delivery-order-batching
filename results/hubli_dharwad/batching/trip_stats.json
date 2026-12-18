@@ -1,0 +1,18 @@
+{
+  "Q": {
+    "run": "Q",
+    "batched_orders": 28,
+    "batch_trips": 14,
+    "same_zone_trips": 14,
+    "cross_zone_trips": 0,
+    "avg_delivery_km_per_batched_order": 2.08
+  },
+  "P": {
+    "run": "P",
+    "batched_orders": 28,
+    "batch_trips": 14,
+    "same_zone_trips": 14,
+    "cross_zone_trips": 0,
+    "avg_delivery_km_per_batched_order": 2.08
+  }
+}

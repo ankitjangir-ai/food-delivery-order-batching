@@ -13,10 +13,12 @@ Other sources: Goodreturns (petrol prices) and FSSAI guidelines.
 - The student uplift applies to **demand only** (orders and restaurants). It is not applied to delivery partners or delivery distance, to avoid double-counting.
 
 ## Batching rules
-Two eligibility rules are tested, and results are reported as a range:
-- **Q (headline, conservative):** two orders can be batched only if their destinations are within **1.5 km**. This is a fixed threshold anchored to the "1 mile" proximity example in a food-delivery batching patent, rounded down.
-- **P (sensitivity, aggressive):** two orders can be batched only if their destinations are in the **same zone**. This is an assumption made for this project.
-- **Avg (primary):** the mean of the P and Q results, used in the financial and national models.
+Two eligibility rules are tested. Q is the headline, and P and Avg are shown for completeness:
+- **Q (headline):** two orders can be batched only if their destinations are within **1.5 km**. This is a fixed threshold anchored to the "1 mile" proximity example in a food-delivery batching patent, rounded down.
+- **P (sensitivity):** two orders can be batched only if their destinations are in the **same zone**. This is an assumption made for this project.
+- **Avg:** the mean of the P and Q results. In these simulated cities P and Q admit almost the same orders, so the three results are very close (identical in Hubli-Dharwad).
+- **Depot and first leg (Option A):** in a batched trip the depot is the restaurant. The first leg, from the restaurant zone to the first customer zone, uses the same rule as greedy dispatch, and later stops in the same zone add 0 km. This is a zone-centre approximation.
+- **Re-run v2:** partner state is reset before every run, and P and Q are run independently.
 - Destinations are generated at zone level, not observed. In Hubli-Dharwad 75% of orders are delivered within the restaurant's own zone, and in Hyderabad 90%. In both cities, 90% of cross-zone orders go to nearby zones.
 - Partner capacity is modelled as hourly shift targets, not as individual partners.
 

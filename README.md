@@ -10,17 +10,21 @@ One evening, two friends and I ordered from the same restaurant to the same camp
 
 ## Results
 
-Change versus a greedy dispatch baseline. **Q** is the conservative scenario (orders within a 1.5 km proximity threshold taken from the literature). **Avg** is the primary scenario (the mean of Q and a more aggressive same-zone-only scenario, P). Full Q / Avg / P detail is in [docs/key_findings.md](docs/key_findings.md).
+Change versus a greedy dispatch baseline, from the corrected re-run (v2). **Q** is the 1.5 km rule (rounded from a patent example) and is the headline. **P** is the same-zone-only rule, and **Avg** is the mean of the two. In these simulated cities P and Q admit almost the same orders, so their results are very close (identical in Hubli-Dharwad). Full detail is in [docs/key_findings.md](docs/key_findings.md).
 
-| | Hubli-Dharwad Q | Hubli-Dharwad Avg | Hyderabad Q | Hyderabad Avg |
-|---|---|---|---|---|
-| Partners used | -0.8% | -18.0% | -3.5% | -7.0% |
-| Total distance | -1.2% | -0.9% | -1.1% | -1.0% |
-| Missed batch count | -36.0% | -36.0% | -81.4% | -81.3% |
-| Estimated daily cost | -1.2% | -3.3% | -1.4% | -1.8% |
-| Annual saving (Rs crore, simulated city) | 0.0161 | 0.0461 | 0.1436 | 0.1861 |
+| | Hubli-Dharwad (Q) | Hyderabad (Q) |
+|---|---|---|
+| Orders per day | 1,515 | 16,856 |
+| Partners used | 135 to 136 (+0.7%) | 994 to 974 (-2.0%) |
+| Total distance | -0.9% | -0.7% |
+| Orders batched | 28 (1.85%) | 262 (1.55%) |
+| Missed batch count | 25 to 12 (-52%) | 924 to 180 (-80.5%) |
+| Estimated daily cost | -0.7% | -0.9% |
+| Annual saving (Rs crore, simulated city) | 0.0098 | 0.0928 |
 
-National projection (Avg scenario, based on about 2.36 million daily orders): about **2,580 tonnes CO2e per year** (range 2,248 to 2,912), about 1,096,274 litres of petrol per year, and a rough equivalent of 43,005 trees (illustrative only).
+National projection (rule Q, based on about 2.36 million daily orders): about **INR 13.19 crore and 2,036.2 tonnes CO2e per year**, about 865,736 litres of petrol per year, and a rough equivalent of 33,937 trees (illustrative only). Avg and P give almost the same figures (INR 13.18 and 13.16 crore).
+
+These are indicative estimates from two simulated cities, not measurements and not a forecast of any platform's savings. Only about 1.5 to 1.9% of orders end up batched, which is why the effect is small. Hubli-Dharwad uses one more partner under batching, and its result rests on 28 batched orders. An earlier run reported larger savings; it was affected by partner state carried over between runs and by a depot placed at the mean of the destinations, and the numbers here are from the corrected re-run.
 
 ![Hyderabad core result](figures/hyderabad/batching/core_result_comparison.png)
 ![Hubli-Dharwad core result](figures/hubli_dharwad/batching/core_result_comparison.png)

@@ -10,36 +10,37 @@ Data: `data/hubli_dharwad/`
 
 ## Greedy baseline
 From `results/hubli_dharwad/baseline/baseline_metrics.json` (1,515 orders, all dispatched):
-- Partners used: 133
-- Total distance: 11,882.28 km
-- Average delivery distance: 4.33 km
+- Partners used: 135
+- Total distance: 11,885.02 km
+- Average delivery distance: 4.33 km (restaurant to customer leg)
 - Missed batch count: 25 (1.65% of orders)
-- Estimated daily cost: Rs 38,352.74
+- Estimated daily cost: Rs 38,440.37
 
 ## Batching scenarios
 Two eligibility rules are tested:
-- **Q (headline):** orders within a 1.5 km proximity threshold taken from the literature. This is the conservative case.
-- **P (sensitivity):** orders in the same zone only, an assumption made for this project. This is the aggressive case.
-- **Avg:** the mean of P and Q, used as the primary figure in the financial and national models.
+- **Q (headline):** orders within a 1.5 km proximity threshold, rounded from a patent example.
+- **P (sensitivity):** orders in the same zone only, an assumption made for this project.
+- **Avg:** the mean of P and Q.
+
+In Hubli-Dharwad the two rules admit exactly the same 28 orders (14 trips, all within one zone), so P, Q and Avg give identical results.
+
+In batched trips the depot is the restaurant. The first leg, from the restaurant zone to the first customer zone, uses the same rule as greedy dispatch, and later stops in the same zone add 0 km (destinations are zone centres).
 
 ## Batching result
-Change vs greedy baseline:
+Change vs greedy baseline (same for Q, Avg and P):
 
-| Metric | Q (conservative) | Avg (primary) | P (aggressive) |
-|--------|------------------|---------------|----------------|
-| Partners used | 133 to 132 (-0.8%) | 133 to 109 (-18.0%) | 133 to 86 (-35.3%) |
-| Total distance | -1.2% | -0.9% | -0.6% |
-| Missed batch count | 25 to 16 (-36.0%) | 25 to 16 (-36.0%) | 25 to 16 (-36.0%) |
-| Estimated daily cost | Rs 37,911.67 (-1.2%) | Rs 37,090.70 (-3.3%) | Rs 36,269.74 (-5.4%) |
+| Metric | Result |
+|--------|--------|
+| Partners used | 135 to 136 (+0.7%) |
+| Total distance | 11,885.02 to 11,773.95 km (-0.9%) |
+| Orders batched | 28 (1.85% of orders) |
+| Missed batch count | 25 to 12 (-52.0%) |
+| Estimated daily cost | Rs 38,440.37 to Rs 38,171.58 (-0.7%) |
+
+Batching uses one more partner here, so the saving of Rs 268.79 per day comes entirely from distance.
 
 ## Financial estimate
-Simulated annual cost saving for the city (daily saving x 365):
-
-| Q (conservative) | Avg (primary) | P (aggressive) |
-|------------------|---------------|----------------|
-| Rs 0.0161 crore | **Rs 0.0461 crore** | Rs 0.0760 crore |
-
-The primary estimate of Rs 0.0461 crore is about Rs 4.6 lakh per year for the city.
+Simulated annual cost saving for the city (daily saving x 365): about Rs 0.0098 crore, or Rs 0.98 lakh per year. The result rests on 28 batched orders, and the classifier test set has only 10 hold cases, so treat it with caution.
 
 ## Figures
 `figures/hubli_dharwad/`: baseline, batching, greedy_vs_smart, financial
